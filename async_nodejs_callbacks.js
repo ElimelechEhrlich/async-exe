@@ -13,17 +13,22 @@ function readfile_and_details(path) {
 }
 
 
-readfile_and_details(`b.js`)
-
-
-fs.readdir("14-12-2025", "utf-8", (err,files) => {
+fs.readdir("..\\14-12-2025", "utf-8", (err, files) => {
     if (err) console.log(err);
-    files.forEach(file => {
-        console.log(file);
-    }
-    fs.lstat(path ,(err, stats) => {
-        if (err) console.log(err);
-        console.log(`Size: ${stats.size} bytes.`);
-        console.log(`Created At: ` + stats.birthtime);
+    else files.forEach(file => {
+        fs.lstat(file ,(err, stats) => {
+            if (err) console.log(err);
+            else if (stats.isFile()) console.log(file);
+        })
     })
+})
+
+function counter() {
+    let c = 5
+    while (c <= 0) {
+        setTimeout(() => {console.log(c);}, 1000)
+        c--
+    }
 }
+
+console.log(counter())
