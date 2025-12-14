@@ -1,3 +1,6 @@
+import fs from "fs"
+
+
 function getUserName(callback) {
     setTimeout(() => {
         const userName = "Moshe"
@@ -84,3 +87,13 @@ function  downloadFile(url, callback) {
 }
 
 downloadFile(`http://example.com/file`, print => console.log(`${print}`))
+
+function doubleAsync(value, callback) {
+    setTimeout(() => {
+        const result = value * 2
+        callback(result)        
+    },300)
+}
+
+doubleAsync(5, result => console.log(`result: ` + result))
+
