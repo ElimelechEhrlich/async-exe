@@ -1,4 +1,6 @@
+import { promises } from "dns";
 import fs from "fs"
+import { resolve } from "path";
 
 function readfile_and_details(path) {
     fs.readFile(path, "utf-8", (err,data) => {
@@ -32,3 +34,7 @@ function counter() {
 }
 
 console.log(counter())
+
+
+
+
